@@ -1,0 +1,157 @@
+{
+  "profiles": [
+    {
+      "mode": 0,
+      "symbol_rate": 1500.0,
+      "deviation_hz": 3000.2593994140625,
+      "sync_onair_msb_view_hex": "b4",
+      "preamble_bits": 24,
+      "payload_bit_order": "MSB-first",
+      "gaussian_bt": 0.5,
+      "gaussian_bt_evidence": "Vendor default TX filter coefficients; no override in immutable arrays",
+      "field1_whitening": false,
+      "field1_manchester": false,
+      "tx_final_symbol_to_pa_ramp_down_symbol_periods": 1,
+      "rssi_compensation_db": 50,
+      "preamble_sync_body_airtime_ms": {
+        "3": 37.333333333333336,
+        "4": 42.666666666666664,
+        "8": 64.0,
+        "9": 69.33333333333333,
+        "10": 74.66666666666667,
+        "12": 85.33333333333333,
+        "18": 117.33333333333333
+      }
+    },
+    {
+      "mode": 1,
+      "symbol_rate": 2500.0,
+      "deviation_hz": 1115.7989501953125,
+      "sync_onair_msb_view_hex": "a5",
+      "preamble_bits": 24,
+      "payload_bit_order": "MSB-first",
+      "gaussian_bt": 0.5,
+      "gaussian_bt_evidence": "Vendor default TX filter coefficients; no override in immutable arrays",
+      "field1_whitening": false,
+      "field1_manchester": false,
+      "tx_final_symbol_to_pa_ramp_down_symbol_periods": 5,
+      "rssi_compensation_db": 64,
+      "preamble_sync_body_airtime_ms": {
+        "3": 22.4,
+        "4": 25.6,
+        "8": 38.4,
+        "9": 41.6,
+        "10": 44.8,
+        "12": 51.2,
+        "18": 70.4
+      }
+    },
+    {
+      "mode": 2,
+      "symbol_rate": 4000.0,
+      "deviation_hz": 1115.7989501953125,
+      "sync_onair_msb_view_hex": "5a",
+      "preamble_bits": 40,
+      "payload_bit_order": "MSB-first",
+      "gaussian_bt": 0.5,
+      "gaussian_bt_evidence": "Vendor default TX filter coefficients; no override in immutable arrays",
+      "field1_whitening": false,
+      "field1_manchester": false,
+      "tx_final_symbol_to_pa_ramp_down_symbol_periods": 5,
+      "rssi_compensation_db": 64,
+      "preamble_sync_body_airtime_ms": {
+        "3": 18.0,
+        "4": 20.0,
+        "8": 28.0,
+        "9": 30.0,
+        "10": 32.0,
+        "12": 36.0,
+        "18": 48.0
+      }
+    }
+  ],
+  "requested_channels": [
+    {
+      "requested_channel": 0,
+      "physical_index": 0,
+      "mode": 1,
+      "frequency_hz": 169412498.4741211
+    },
+    {
+      "requested_channel": 1,
+      "physical_index": 1,
+      "mode": 1,
+      "frequency_hz": 169424999.554952
+    },
+    {
+      "requested_channel": 2,
+      "physical_index": 2,
+      "mode": 1,
+      "frequency_hz": 169437500.63578287
+    },
+    {
+      "requested_channel": 3,
+      "physical_index": 3,
+      "mode": 1,
+      "frequency_hz": 169450001.71661377
+    },
+    {
+      "requested_channel": 4,
+      "physical_index": 4,
+      "mode": 1,
+      "frequency_hz": 169462498.66485596
+    },
+    {
+      "requested_channel": 5,
+      "physical_index": 5,
+      "mode": 1,
+      "frequency_hz": 153000000.95367432
+    },
+    {
+      "requested_channel": 6,
+      "physical_index": 6,
+      "mode": 1,
+      "frequency_hz": 153000000.95367432
+    },
+    {
+      "requested_channel": 9,
+      "physical_index": 0,
+      "mode": 2,
+      "frequency_hz": 169412498.4741211
+    },
+    {
+      "requested_channel": 10,
+      "physical_index": 1,
+      "mode": 2,
+      "frequency_hz": 169424999.554952
+    },
+    {
+      "requested_channel": 11,
+      "physical_index": 2,
+      "mode": 2,
+      "frequency_hz": 169437500.63578287
+    },
+    {
+      "requested_channel": 12,
+      "physical_index": 3,
+      "mode": 2,
+      "frequency_hz": 169450001.71661377
+    },
+    {
+      "requested_channel": 13,
+      "physical_index": 4,
+      "mode": 2,
+      "frequency_hz": 169462498.66485596
+    },
+    {
+      "requested_channel": 14,
+      "physical_index": 5,
+      "mode": 2,
+      "frequency_hz": 153000000.95367432
+    }
+  ],
+  "unsupported_requested_indices": [
+    7,
+    8
+  ]
+}

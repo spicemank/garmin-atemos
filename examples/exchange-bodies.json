@@ -1,0 +1,239 @@
+[
+  {
+    "name": "extended id",
+    "context": "telemetry",
+    "body": "4202040302010063d5",
+    "expected": {
+      "family": "extended",
+      "subtype": 2,
+      "device_id": 16909060
+    }
+  },
+  {
+    "name": "extended capabilities",
+    "context": "telemetry",
+    "body": "420104000000002bf4",
+    "expected": {
+      "family": "extended",
+      "subtype": 1,
+      "capabilities": 4
+    }
+  },
+  {
+    "name": "extended version",
+    "context": "telemetry",
+    "body": "4205c6020000008961",
+    "expected": {
+      "family": "extended",
+      "subtype": 5,
+      "software_version_code": 710
+    }
+  },
+  {
+    "name": "extended product",
+    "context": "telemetry",
+    "body": "4206424f0b0000fc46",
+    "expected": {
+      "family": "extended",
+      "subtype": 6,
+      "product_number": 2895,
+      "suffix": 0
+    }
+  },
+  {
+    "name": "extended rescue and light",
+    "context": "telemetry",
+    "body": "42030600000000acef",
+    "expected": {
+      "family": "extended",
+      "subtype": 3,
+      "rescue_state": 1,
+      "light_pattern": 2
+    }
+  },
+  {
+    "name": "extended empty",
+    "context": "telemetry",
+    "body": "4200000000000047d3",
+    "expected": {
+      "family": "extended",
+      "subtype": 0
+    }
+  },
+  {
+    "name": "handheld requests 10 s",
+    "context": "handheld",
+    "body": "4203daa6",
+    "expected": {
+      "action": "update_interval",
+      "requested_seconds": 10
+    }
+  },
+  {
+    "name": "handheld requests large report",
+    "context": "handheld",
+    "body": "0403020100000000008c",
+    "expected": {
+      "action": "large_report_request"
+    }
+  },
+  {
+    "name": "large idle configuration",
+    "context": "telemetry",
+    "body": "04030201000000410c00000f0000000000d0",
+    "expected": {
+      "report_type": 0,
+      "config_selector": 0,
+      "nested_selector": 0,
+      "bark_threshold": 15
+    }
+  },
+  {
+    "name": "large position and status",
+    "context": "telemetry",
+    "body": "04030201012381110000000000592dc3004a",
+    "expected": {
+      "report_type": 1,
+      "behavior_raw": 1,
+      "gnss_quality": 3,
+      "rate_enum": 2,
+      "bark_rate_raw": 45,
+      "level_raw": 67,
+      "flag_raw": 1
+    }
+  },
+  {
+    "name": "large beacon",
+    "context": "telemetry",
+    "body": "04030201022381110000000000260000006c",
+    "expected": {
+      "report_type": 2,
+      "light_pattern": 2,
+      "rescue_state": 1,
+      "automatic_light_state": 2
+    }
+  },
+  {
+    "name": "large bark count",
+    "context": "telemetry",
+    "body": "0403020103238111000000000000003412b0",
+    "expected": {
+      "report_type": 3,
+      "recognized_bark_count": 4660
+    }
+  },
+  {
+    "name": "large parser-only layout",
+    "context": "telemetry",
+    "body": "040302010423811100000000009503000016",
+    "expected": {
+      "report_type": 4,
+      "layout_7_10": "parser_only",
+      "status_low2": 1,
+      "status_middle5": 5,
+      "status_high1": 1,
+      "rate_enum": 3
+    }
+  },
+  {
+    "name": "large capabilities",
+    "context": "telemetry",
+    "body": "0403020105040000000700000000000000fd",
+    "expected": {
+      "report_type": 5,
+      "auxiliary_byte": 7,
+      "capabilities": 4
+    }
+  },
+  {
+    "name": "large missing values",
+    "context": "telemetry",
+    "body": "0403020106238111000000000080008000d7",
+    "expected": {
+      "report_type": 6,
+      "signed_byte": -128,
+      "signed_word": -32768
+    }
+  },
+  {
+    "name": "large product",
+    "context": "telemetry",
+    "body": "0403020107c602424f0b0000000000000031",
+    "expected": {
+      "report_type": 7,
+      "product_number": 2895,
+      "suffix": 0
+    }
+  },
+  {
+    "name": "pairing advertisement",
+    "context": "pairing",
+    "body": "005223100000f23c",
+    "expected": {
+      "marker": "f2",
+      "channel_index": 2,
+      "slot": 3,
+      "rate_enum": 2,
+      "interval_s": 10,
+      "flag_raw": 1,
+      "model_code": 1,
+      "firmware_model_byte": 15
+    }
+  },
+  {
+    "name": "parser-compatible pairing marker",
+    "context": "pairing",
+    "body": "004503200100f11b",
+    "expected": {
+      "marker": "f1",
+      "channel_index": 5,
+      "slot": 3,
+      "flag_raw": 2,
+      "model_code": 8,
+      "firmware_model_byte": null
+    }
+  },
+  {
+    "name": "ordinary no-op",
+    "context": "handheld",
+    "body": "4203e138",
+    "expected": {
+      "action": "ordinary_no_op"
+    }
+  },
+  {
+    "name": "ordinary dog type",
+    "context": "handheld",
+    "body": "4203d264",
+    "expected": {
+      "action": "dog_type",
+      "dog_type_raw": 2
+    }
+  },
+  {
+    "name": "large light pattern",
+    "context": "handheld",
+    "body": "04030201004d0000009b",
+    "expected": {
+      "action": "light_pattern",
+      "pattern": 2
+    }
+  },
+  {
+    "name": "large cache limit",
+    "context": "handheld",
+    "body": "04030201007b000000f7",
+    "expected": {
+      "action": "limit_cached_value",
+      "requested_limit": 24
+    }
+  },
+  {
+    "name": "large no-op",
+    "context": "handheld",
+    "body": "0403020100ffffffffbf",
+    "expected": {
+      "action": "large_no_op"
+    }
+  }
+]

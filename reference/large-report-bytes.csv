@@ -1,0 +1,145 @@
+type,emitted_by_7_10,byte_offset,firmware_interpretation
+0,1,0,deviceID[7:0]
+0,1,1,deviceID[15:8]
+0,1,2,deviceID[23:16]
+0,1,3,deviceID[31:24]
+0,1,4,message_type
+0,1,5,outerselector0 (b00909aa argument); only0 dispatchedbyb0090ac0
+0,1,6,"nestedselector:0ignore,1cache,2apply/save"
+0,1,7,pair0 first2bits +second3bits;pair1 first2bits;pair1 secondbit0 atbit7
+0,1,8,pair1 secondbits2:1 atbits1:0;pair2 firstbits1:0 atbits3:2;pair2 secondbits2:0 atbits6:4;pair3 firstbit0 atbit7
+0,1,9,pair3 firstbit1 atbit0;pair3 secondbits2:0 atbits3:1;pair4 firstbits1:0 atbits5:4;pair4 secondbits1:0 atbits7:6
+0,1,10,pair4 secondbit2 atbit0;pair5 firstbits1:0 atbits2:1;pair5 secondbits2:0 atbits5:3;bits7:6 zero
+0,1,11,extra barkratethreshold byte
+0,1,12,zero from18byte constructor memset
+0,1,13,zero from18byte constructor memset
+0,1,14,zero from18byte constructor memset
+0,1,15,zero from18byte constructor memset
+0,1,16,zero from18byte constructor memset
+0,1,17,CRC8MSB97_seed0_overbytes0..16
+1,1,0,deviceID[7:0]
+1,1,1,deviceID[15:8]
+1,1,2,deviceID[23:16]
+1,1,3,deviceID[31:24]
+1,1,4,message_type
+1,1,5,latitude15bits[7:0]
+1,1,6,bit0..6 latitude15bits[14:8];bit7 longitude17bits[0]
+1,1,7,longitude17bits[8:1]
+1,1,8,longitude17bits[16:9]
+1,1,9,zero from18byte constructor memset
+1,1,10,zero from18byte constructor memset
+1,1,11,zero from18byte constructor memset
+1,1,12,zero from18byte constructor memset
+1,1,13,bits2:0 behaviorenum b006d464;bits4:3 low2GNSSstateb00687ec;bits7:5 rateenumb008f534
+1,1,14,"barkrate_low8 b008ffe0 iffcapabilitydecoderindex4OR5,else0xFF"
+1,1,15,"bits6:0 min(b008ff92 capped100,cached2050c+4 whennonzero<=local);bit7=(b008eb38()==1)"
+1,1,16,zero
+1,1,17,CRC8MSB97_seed0_overbytes0..16
+2,1,0,deviceID[7:0]
+2,1,1,deviceID[15:8]
+2,1,2,deviceID[23:16]
+2,1,3,deviceID[31:24]
+2,1,4,message_type
+2,1,5,latitude15bits[7:0]
+2,1,6,bit0..6 latitude15bits[14:8];bit7 longitude17bits[0]
+2,1,7,longitude17bits[8:1]
+2,1,8,longitude17bits[16:9]
+2,1,9,zero from18byte constructor memset
+2,1,10,zero from18byte constructor memset
+2,1,11,zero from18byte constructor memset
+2,1,12,zero from18byte constructor memset
+2,1,13,"bits1:0 LEDpatternb008ffac;bits3:2 rescuestateb008edd6→b0068884;bits5:4 auto-beaconmodeb006ebd4 (1none,2auto,3manualoverridewithauto);bits7:6zero"
+2,1,14,zero from18byte constructor memset
+2,1,15,zero from18byte constructor memset
+2,1,16,zero from18byte constructor memset
+2,1,17,CRC8MSB97_seed0_overbytes0..16
+3,1,0,deviceID[7:0]
+3,1,1,deviceID[15:8]
+3,1,2,deviceID[23:16]
+3,1,3,deviceID[31:24]
+3,1,4,message_type
+3,1,5,latitude15bits[7:0]
+3,1,6,bit0..6 latitude15bits[14:8];bit7 longitude17bits[0]
+3,1,7,longitude17bits[8:1]
+3,1,8,longitude17bits[16:9]
+3,1,9,zero from18byte constructor memset
+3,1,10,zero from18byte constructor memset
+3,1,11,zero from18byte constructor memset
+3,1,12,zero from18byte constructor memset
+3,1,13,zero from18byte constructor memset
+3,1,14,zero from18byte constructor memset
+3,1,15,recognizedbarkeventtotal[7:0] b008ff86→b0063434
+3,1,16,recognizedbarkeventtotal[15:8];countertruncated16
+3,1,17,CRC8MSB97_seed0_overbytes0..16
+4,0,0,deviceID[7:0]
+4,0,1,deviceID[15:8]
+4,0,2,deviceID[23:16]
+4,0,3,deviceID[31:24]
+4,0,4,message_type
+4,0,5,latitude15bits[7:0]
+4,0,6,bit0..6 latitude15bits[14:8];bit7 longitude17bits[0]
+4,0,7,longitude17bits[8:1]
+4,0,8,longitude17bits[16:9]
+4,0,9,not emittedbycurrentfactory; parserdoesnotreadthisbyte
+4,0,10,not emittedbycurrentfactory; parserdoesnotreadthisbyte
+4,0,11,not emittedbycurrentfactory; parserdoesnotreadthisbyte
+4,0,12,not emittedbycurrentfactory; parserdoesnotreadthisbyte
+4,0,13,parser bits1:0→status+4c;bits6:2→status+78;bit7→status+8c
+4,0,14,parser bits2:0→rate/status+54;bits7:3ignored
+4,0,15,not emittedbycurrentfactory; parserdoesnotreadthisbyte
+4,0,16,not emittedbycurrentfactory; parserdoesnotreadthisbyte
+4,0,17,CRC8MSB97_seed0_overbytes0..16
+5,1,0,deviceID[7:0]
+5,1,1,deviceID[15:8]
+5,1,2,deviceID[23:16]
+5,1,3,deviceID[31:24]
+5,1,4,message_type
+5,1,5,capabilityword byte0 LE32 fromb006880c
+5,1,6,capabilityword byte1 LE32 fromb006880c
+5,1,7,capabilityword byte2 LE32 fromb006880c
+5,1,8,capabilityword byte3 LE32 fromb006880c
+5,1,9,aux argumentlow8 suppliedtofactoryb0090b84
+5,1,10,zero from18byte constructor memset
+5,1,11,zero from18byte constructor memset
+5,1,12,zero from18byte constructor memset
+5,1,13,zero from18byte constructor memset
+5,1,14,zero from18byte constructor memset
+5,1,15,zero from18byte constructor memset
+5,1,16,zero from18byte constructor memset
+5,1,17,CRC8MSB97_seed0_overbytes0..16
+6,1,0,deviceID[7:0]
+6,1,1,deviceID[15:8]
+6,1,2,deviceID[23:16]
+6,1,3,deviceID[31:24]
+6,1,4,message_type
+6,1,5,latitude15bits[7:0]
+6,1,6,bit0..6 latitude15bits[14:8];bit7 longitude17bits[0]
+6,1,7,longitude17bits[8:1]
+6,1,8,longitude17bits[16:9]
+6,1,9,zero from18byte constructor memset
+6,1,10,zero from18byte constructor memset
+6,1,11,zero from18byte constructor memset
+6,1,12,zero from18byte constructor memset
+6,1,13,fixed0x80: b006e35c returns-128
+6,1,14,fixed0x00: lowbyteof-32768 fromb006e1e0
+6,1,15,fixed0x80: highbyteof-32768
+6,1,16,zero
+6,1,17,CRC8MSB97_seed0_overbytes0..16
+7,1,0,deviceID[7:0]
+7,1,1,deviceID[15:8]
+7,1,2,deviceID[23:16]
+7,1,3,deviceID[31:24]
+7,1,4,message_type
+7,1,5,softwareversion710 lowbyteC6
+7,1,6,softwareversion710 highbyte02
+7,1,7,productcharacter42hex=B
+7,1,8,productnumber2895 lowbyte4F
+7,1,9,productnumber2895 highbyte0B
+7,1,10,productsuffix0
+7,1,11,zero from18byte constructor memset
+7,1,12,zero from18byte constructor memset
+7,1,13,zero from18byte constructor memset
+7,1,14,zero from18byte constructor memset
+7,1,15,zero from18byte constructor memset
+7,1,16,zero from18byte constructor memset
+7,1,17,CRC8MSB97_seed0_overbytes0..16
