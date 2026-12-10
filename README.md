@@ -9,7 +9,7 @@ Nine bytes from a Garmin dog collar can tell you where it is, how much battery i
 Run this from the repository root with Python 3.10 or later—no extra packages or firmware downloads are required.
 
 ```sh
-python3 -m atemos decode 4291a2c5678da001ef --reference -4 -16.4 --radius-km 10
+python3 -m atemos decode 4291a2c5678da001ef --reference -4 -16.4
 ```
 
 | Field | Decoded value |
@@ -32,9 +32,9 @@ lon_bits = ((b[3] & 0x7f) << 12) | (b[4] << 4) | (b[5] >> 4)  # 0x45678
 step = 360 / 2**24
 ```
 
-Multiplying by `step` gives 1.599991° and 6.099987°. Because the high bits were omitted, candidate latitudes repeat every **2.8125°** and candidate longitudes every **11.25°**. For the synthetic South Atlantic reference above, subtracting two periods on each axis yields **−4.025009°, −16.400013°**—the only candidate within 10 km.
+Multiplying by `step` gives 1.599991° and 6.099987°. Because the high bits were omitted, candidate latitudes repeat every **2.8125°** and candidate longitudes every **11.25°**. For the synthetic South Atlantic reference above, subtracting two periods on each axis yields **−4.025009°, −16.400013°**.
 
-If you omit `--reference`, battery and update interval still decode, while coordinates remain empty until a search region narrows the candidates to one. [Full bit layout and checksum walkthrough](docs/position.md)
+If you omit `--reference`, the decoder still reports battery and update interval and leaves the coordinates empty. [Full bit layout and checksum walkthrough](docs/position.md)
 
 ## Listen to Atemos collars with an RTL-SDR
 
@@ -53,7 +53,7 @@ This should print one JSON line containing `"channel_hz": 169437500` and `"paylo
 rtl_sdr -f 169400000 -s 250000 - | python -m atemos listen -
 ```
 
-The listener searches all five channels in that passband and emits ordinary position/status reports as JSON lines. Pass `--reference LAT LON --radius-km KM` with your approximate location to resolve full coordinates. To replay a raw CU8 recording, replace the final `-` with the filename and set `--center-hz` and `--sample-rate` to match the file. From Python, pass normalized complex I/Q samples to `StreamingDecoder.feed()` and call `flush()` at EOF. [Channel frequencies, modulation, and receiver design](docs/radio.md)
+The listener searches all five channels in that passband and emits ordinary position/status reports as JSON lines. Pass `--reference LAT LON` with your approximate location to resolve full coordinates. To replay a raw CU8 recording, replace the final `-` with the filename and set `--center-hz` and `--sample-rate` to match the file. From Python, pass normalized complex I/Q samples to `StreamingDecoder.feed()` and call `flush()` at EOF. [Channel frequencies, modulation, and receiver design](docs/radio.md)
 
 ## Inspect pairing and handheld requests offline
 
