@@ -59,7 +59,7 @@ def distance_km(lat, lon, reference):
 
 
 def validate_region(reference, radius_km):
-    if not math.isfinite(radius_km) or radius_km <= 0:
+    if radius_km is not None and (not math.isfinite(radius_km) or radius_km <= 0):
         raise ValueError("Radius must be positive and finite")
     if reference is not None:
         lat, lon = reference
@@ -67,7 +67,7 @@ def validate_region(reference, radius_km):
             raise ValueError("Reference must be a latitude and longitude in degrees")
 
 
-def decode_position(body, reference=None, radius_km=30):
+def decode_position(body, reference=None, radius_km=None):
     validate_region(reference, radius_km)
     if not position_candidate(body):
         raise ValueError("Body failed ordinary position checks or matched both families")
@@ -82,16 +82,20 @@ def decode_position(body, reference=None, radius_km=30):
                   battery_range=BATTERY[battery] if battery < len(BATTERY) else None)
     if reference is None:
         return result
-    candidates = set()
+    candidates = {}
     for lat in aliases(lat_raw, 17, -90, 90):
         for lon in aliases(lon_raw, 19, -180, 180):
-            if distance_km(lat, lon, reference) <= radius_km:
-                # The antimeridian and poles have duplicate coordinate representations.
-                longitude = 0.0 if abs(lat) == 90 else (-180.0 if lon == 180 else lon)
-                candidates.add((lat, longitude))
+            # The antimeridian and poles have duplicate coordinate representations.
+            longitude = 0.0 if abs(lat) == 90 else (-180.0 if lon == 180 else lon)
+            distance = distance_km(lat, longitude, reference)
+            if radius_km is None or distance <= radius_km:
+                candidates[lat, longitude] = distance
     result["candidate_count"] = len(candidates)
-    if len(candidates) == 1:
-        result["latitude"], result["longitude"] = candidates.pop()
+    if radius_km is None:
+        result["latitude"], result["longitude"] = min(candidates, key=candidates.get)
+        result["position_status"] = "nearest_to_reference"
+    elif len(candidates) == 1:
+        result["latitude"], result["longitude"] = next(iter(candidates))
         result["position_status"] = "unique_in_region"
     else:
         result["position_status"] = "ambiguous_region" if candidates else "outside_region"
@@ -143,7 +147,7 @@ def decode_large_report(body):
     return result
 
 
-def decode_body(body, reference=None, radius_km=30):
+def decode_body(body, reference=None, radius_km=None):
     validate_region(reference, radius_km)
     if len(body) == 18:
         return decode_large_report(body)

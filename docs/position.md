@@ -30,7 +30,9 @@ The firmware shifts its 32-bit semicircle coordinates right by eight before reta
 
 ## 3. Supply the missing high bits
 
-Valid latitudes equal the latitude residue plus an integer multiple of **2.8125°**. Longitudes repeat every **11.25°**. For this example, subtract two periods from each residue. The result lies about 2.8 km from the invented reference (−4°, −16.4°). It is the only candidate within 10 km. Other references can select other valid branches of exactly the same bytes. With zero or multiple candidates the decoder leaves the coordinates empty.
+Valid latitudes equal the latitude residue plus an integer multiple of **2.8125°**. Longitudes repeat every **11.25°**. For this example, subtract two periods from each residue. The result lies about 2.8 km from the invented reference (−4°, −16.4°). By default, the decoder selects the candidate with the shortest great-circle distance to the reference and reports `nearest_to_reference`. Other references can select different positions from exactly the same bytes.
+
+With an explicit `--radius-km`, the decoder counts the distinct candidates inside or on the boundary. Exactly one yields `unique_in_region`. With zero (`outside_region`) or multiple (`ambiguous_region`), it leaves the coordinates empty. For the reference above, 10 km admits one candidate and 320 km admits three.
 
 ## 4. Read the status alongside the fix
 

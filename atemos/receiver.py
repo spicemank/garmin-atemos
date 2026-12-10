@@ -8,7 +8,7 @@ import time
 import numpy as np
 from scipy import ndimage, signal
 
-from .protocol import CHANNELS, decode_position, position_candidate
+from .protocol import CHANNELS, decode_position, position_candidate, validate_region
 
 PREAMBLE_SYNC = "10" * 12 + "10100101"
 EXPECTED = np.array([int(b) * 2 - 1 for b in PREAMBLE_SYNC], dtype=float)
@@ -38,7 +38,7 @@ class StreamingDecoder:
     Typical output latency is <=0.6 s plus the caller's chunk duration.
     """
     def __init__(self, sample_rate, center_hz=169400000, channels=None,
-                 reference=None, radius_km=30):
+                 reference=None, radius_km=None):
         self.sample_rate = float(sample_rate)
         if self.sample_rate < 100000:
             raise ValueError("At least 100 ksample/s complex IQ is required")
@@ -46,9 +46,9 @@ class StreamingDecoder:
         self.channels = tuple(CHANNELS if channels is None else map(int, channels))
         if not self.channels or any(abs(c - self.center_hz) + 6000 >= self.sample_rate / 2 for c in self.channels):
             raise ValueError("Requested channel lies outside the sampled RF passband")
-        self.reference, self.radius_km = reference, float(radius_km)
-        if self.radius_km <= 0:
-            raise ValueError("Regional radius must be positive")
+        self.reference = reference
+        self.radius_km = None if radius_km is None else float(radius_km)
+        validate_region(self.reference, self.radius_km)
         self._window = int(round(.6 * self.sample_rate))
         self._stride = int(round(.45 * self.sample_rate))
         self._buffer = np.empty(0, dtype=np.complex64)

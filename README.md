@@ -34,7 +34,7 @@ step = 360 / 2**24
 
 Multiplying by `step` gives 1.599991° and 6.099987°. Because the high bits were omitted, candidate latitudes repeat every **2.8125°** and candidate longitudes every **11.25°**. For the synthetic South Atlantic reference above, subtracting two periods on each axis yields **−4.025009°, −16.400013°**.
 
-If you omit `--reference`, the decoder still reports battery and update interval and leaves the coordinates empty. [Full bit layout and checksum walkthrough](docs/position.md)
+With `--reference`, the decoder picks the candidate closest to that point. If you omit `--reference`, the decoder still reports battery and update interval and leaves the coordinates empty. [Full bit layout and checksum walkthrough](docs/position.md)
 
 ## Listen to Atemos collars with an RTL-SDR
 

@@ -36,8 +36,10 @@ def main():
     listen.add_argument("--center-hz", type=int, default=169400000)
     listen.add_argument("--channel-hz", type=int, action="append", help="channel to search (repeatable)")
     for sub in (decode, listen):
-        sub.add_argument("--reference", type=float, nargs=2, metavar=("LAT", "LON"))
-        sub.add_argument("--radius-km", type=float, default=30)
+        sub.add_argument("--reference", type=float, nargs=2, metavar=("LAT", "LON"),
+                         help="select the position nearest this latitude and longitude")
+        sub.add_argument("--radius-km", type=float,
+                         help="require exactly one position within this distance of the reference")
     args = parser.parse_args()
     try:
         if args.action == "pairing":

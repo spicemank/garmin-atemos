@@ -16,6 +16,18 @@ class Samples(unittest.TestCase):
         self.assertEqual((result["behavior"], result["interval_s"]), ("moving_or_unavailable", 10))
         self.assertIsNone(result["latitude"])
 
+    def test_nearest_without_radius(self):
+        reference = (-3.4, -16.4)
+        result = decode_body(POSITION, reference)
+        self.assertEqual(result["position_status"], "nearest_to_reference")
+        self.assertAlmostEqual(result["latitude"], -4.0250086784)
+        self.assertAlmostEqual(result["longitude"], -16.4000129700)
+        self.assertEqual(decode_body(POSITION, reference, 30)["position_status"], "outside_region")
+
+    def test_nearest_across_antimeridian(self):
+        result = decode_body(POSITION, (-4, -179.9))
+        self.assertAlmostEqual(result["longitude"], 174.8499870300)
+
     def test_region(self):
         result = decode_body(POSITION, (-4, -16.4), 10)
         self.assertAlmostEqual(result["latitude"], -4.0250086784)
