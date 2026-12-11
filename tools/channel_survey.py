@@ -32,13 +32,15 @@ def frame_powers(iq, sos, offset_hz, sample_rate, frame_samples):
     return np.mean(abs(frames) ** 2, axis=1)
 
 
-def survey(stream, band, center_hz, sample_rate, frame_ms=20.0, block_s=5.0, limit_s=None):
+def survey(stream, band, center_hz, sample_rate, frame_ms=20.0, block_s=5.0, limit_s=None,
+           channels=None):
     band = resolve_band(band)
     phy = resolve_phy(band.phy)
+    channels = tuple(band.channels if channels is None else map(int, channels))
     sos = signal.butter(6, phy.wide_cutoff_hz, fs=sample_rate, output="sos")
     frame_samples = int(round(frame_ms * sample_rate / 1000))
     block_samples = int(block_s * sample_rate) * 2
-    collected = {c: [] for c in band.channels}
+    collected = {c: [] for c in channels}
     samples = 0
     carry = b""
     while block := stream.read(block_samples):
@@ -48,14 +50,14 @@ def survey(stream, band, center_hz, sample_rate, frame_ms=20.0, block_s=5.0, lim
         iq = ((np.frombuffer(block[:end], dtype=np.uint8).astype(np.float32) - 127.5) / 127.5
               ).view(np.complex64)
         samples += len(iq)
-        for channel in band.channels:
+        for channel in channels:
             collected[channel].append(
                 frame_powers(iq, sos, channel - center_hz, sample_rate, frame_samples))
         if limit_s is not None and samples >= limit_s * sample_rate:
             break
     report = dict(band=band.name, center_hz=center_hz, sample_rate=sample_rate,
                   seconds=samples / sample_rate, frame_ms=frame_ms, channels=[])
-    for channel in band.channels:
+    for channel in channels:
         powers = np.concatenate(collected[channel]) if collected[channel] else np.empty(0)
         if not len(powers):
             continue
@@ -82,12 +84,15 @@ def main():
     parser.add_argument("--sample-rate", type=int, default=250000)
     parser.add_argument("--frame-ms", type=float, default=20.0,
                         help="integration window; a collar burst is about 42 ms")
+    parser.add_argument("--channel-hz", type=int, action="append",
+                        help="survey this channel instead of the band's (repeatable)")
     parser.add_argument("--limit-s", type=float, help="stop after this many seconds")
     args = parser.parse_args()
     source = sys.stdin.buffer if args.file == "-" else open(args.file, "rb")
     with source as stream:
         print(json.dumps(survey(stream, args.band, args.center_hz, args.sample_rate,
-                                args.frame_ms, limit_s=args.limit_s), indent=2))
+                                args.frame_ms, limit_s=args.limit_s,
+                                channels=args.channel_hz), indent=2))
 
 
 if __name__ == "__main__":
