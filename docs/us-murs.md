@@ -111,6 +111,33 @@ done
 `preamble_candidates` climbing while `checksum_valid` stays at zero is the
 more interesting outcome: the PHY matches and the body layout does not.
 
+## One negative result on record
+
+**10 December 2026, Los Angeles (34.0347 N, 118.4682 W), three RTL-SDR v5
+dongles.** 95 minutes of VHF was analyzed across 22 captures: all five MURS
+channels at the planner's centers and at the earlier 151.880 MHz center, plus
+153.000 MHz and the European 169.4 MHz plan for contrast. Nothing decoded. No
+MURS capture produced even a preamble candidate, and sweeping the `alternate`
+and `diagnostic` modem profiles over the same recordings added nothing.
+
+The result is worth recording only because the chain was shown to work. NOAA
+weather radio on 162.550 MHz — a continuous transmitter 8 MHz above the MURS
+block, through the same antennas and gain — stood 13.9, 18.7 and 21.3 dB above
+its neighbouring channels on the three radios. Every MURS channel sat within
+about a decibel of its neighbours, which is what an empty channel looks like.
+
+Two details for anyone repeating this. The one run that detected anything was
+the European capture on the ADS-B antenna: four preamble candidates, all
+rejected at the checksum, scattered across four different channels, with survey
+peaks uniform across all five channels to within 0.3 dB — a broadband impulse,
+not a 2.5 kHz-wide burst. And the single `[R82XX] PLL not locked!` line that
+`rtl_sdr` prints on every run also appears at 1090 MHz, where those dongles
+decode ADS-B daily; it is an initialization artifact, not a failed tune.
+
+What this does not rule out: a US collar using a packet format that shares none
+of the Atemos preamble, a collar out of range or switched off, and reduced
+sensitivity from antennas cut for 1090 and 915 MHz.
+
 ## Adding a US format once you have a capture
 
 Before writing code, look at a burst. Record a known collar on its ID's
