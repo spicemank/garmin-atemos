@@ -4,6 +4,8 @@ from contextlib import nullcontext
 import json
 import sys
 
+from .bands import (BANDS, DEFAULT_BAND, PHYS, describe_band, murs_channel_for_collar_id,
+                    resolve_band)
 from .protocol import decode_body, validate_region
 
 
@@ -33,8 +35,16 @@ def main():
     listen = commands.add_parser("listen", help="receive ordinary position bursts from CU8")
     listen.add_argument("file", help="raw CU8 file, or - for stdin")
     listen.add_argument("--sample-rate", type=int, default=250000, help="complex samples/s")
-    listen.add_argument("--center-hz", type=int, default=169400000)
+    listen.add_argument("--band", default=DEFAULT_BAND, choices=sorted(BANDS),
+                        help="channel plan to search (default: %(default)s)")
+    listen.add_argument("--phy", choices=sorted(PHYS), help="override the band's modem profile")
+    listen.add_argument("--center-hz", type=int, help="tuned center; default: the band's")
     listen.add_argument("--channel-hz", type=int, action="append", help="channel to search (repeatable)")
+    listen.add_argument("--stats", action="store_true", help="write receiver counters to stderr at EOF")
+    bands = commands.add_parser("bands", help="show channel plans and the captures they need")
+    bands.add_argument("--band", choices=sorted(BANDS), help="limit output to one plan")
+    bands.add_argument("--sample-rate", type=int, default=250000, help="complex samples/s to plan for")
+    bands.add_argument("--collar-id", type=int, help="MURS channel Garmin assigns to this collar ID")
     for sub in (decode, listen):
         sub.add_argument("--reference", type=float, nargs=2, metavar=("LAT", "LON"),
                          help="select the position nearest this latitude and longitude")
@@ -50,6 +60,15 @@ def main():
             from .handheld import inspect_request
             print(json.dumps(inspect_request(bytes.fromhex(args.hex)), indent=2))
             return
+        if args.action == "bands":
+            names = [args.band] if args.band else sorted(BANDS)
+            report = dict(sample_rate=args.sample_rate,
+                          bands=[describe_band(name, args.sample_rate) for name in names])
+            if args.collar_id is not None:
+                report["collar_id"] = dict(collar_id=args.collar_id,
+                                           murs_channel_hz=murs_channel_for_collar_id(args.collar_id))
+            print(json.dumps(report, indent=2))
+            return
         validate_region(args.reference, args.radius_km)
         if args.action == "decode":
             result = decode_body(bytes.fromhex(args.hex), args.reference, args.radius_km)
@@ -60,11 +79,20 @@ def main():
         except ModuleNotFoundError as exc:
             parser.error(f"Missing receiver dependency {exc.name}. Install requirements-rx.txt")
         decoder = StreamingDecoder(args.sample_rate, args.center_hz, args.channel_hz,
-                                   args.reference, args.radius_km)
+                                   args.reference, args.radius_km, args.band, args.phy)
+        if "unverified" in resolve_band(args.band).status:
+            print(f"note: the {args.band} packet format is unverified "
+                  f"({resolve_band(args.band).status}); a silent run is the expected result",
+                  file=sys.stderr)
+        if decoder.skipped_channels:
+            print(f"note: skipping channels outside the capture: "
+                  f"{', '.join(str(c) for c in decoder.skipped_channels)}", file=sys.stderr)
         source = nullcontext(sys.stdin.buffer) if args.file == "-" else open(args.file, "rb")
         with source as stream:
             for frame in read_iq(stream, decoder):
                 print(json.dumps(frame, ensure_ascii=False), flush=True)
+        if args.stats:
+            print(json.dumps(decoder.stats, indent=2), file=sys.stderr)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 

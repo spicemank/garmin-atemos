@@ -1,7 +1,12 @@
-"""Decode ordinary, extended and large Atemos telemetry using the 7.10 layouts."""
+"""Decode ordinary, extended and large Atemos telemetry using the 7.10 layouts.
+
+Nothing here depends on a radio frequency. Channel plans live in
+:mod:`atemos.bands`; ``CHANNELS`` is re-exported for callers that predate it.
+"""
 import math
 
-CHANNELS = (169412500, 169425000, 169437500, 169450000, 169462500)
+from .bands import CHANNELS  # noqa: F401  (backwards-compatible re-export)
+
 QUANTUM = 360 / 2**24
 RATES = (2.5, 5, 10, 30, 120)
 BATTERY = ("0–10%", "11–25%", "26–50%", "51–75%", "76–100%")

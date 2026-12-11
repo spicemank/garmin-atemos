@@ -44,7 +44,7 @@ Start by piping a synthetic burst through the full radio receiver. The generator
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-rx.txt
-python examples/make_iq.py | python -m atemos listen -
+python -m examples.make_iq | python -m atemos listen -
 ```
 
 This should print one JSON line containing `"channel_hz": 169437500` and `"payload_hex": "4291a2c5678da001ef"`. To listen to your own collar on the five-channel 169 MHz K profile, connect a VHF antenna and an RTL-SDR, install the `rtl_sdr` utility, and pipe `rtl_sdr` directly into the listener:
@@ -54,6 +54,17 @@ rtl_sdr -f 169400000 -s 250000 - | python -m atemos listen -
 ```
 
 The listener searches all five channels in that passband and emits ordinary position/status reports as JSON lines. Pass `--reference LAT LON` with your approximate location to resolve full coordinates. To replay a raw CU8 recording, replace the final `-` with the filename and set `--center-hz` and `--sample-rate` to match the file. From Python, pass normalized complex I/Q samples to `StreamingDecoder.feed()` and call `flush()` at EOF. [Channel frequencies, modulation, and receiver design](docs/radio.md)
+
+### Outside Europe: the US MURS channels
+
+Those five 169 MHz channels are a European allocation. In the United States the equivalent Garmin collars — the DC 40, T 5 and TT 15 — use the five MURS channels at 151.820, 151.880, 151.940, 154.570 and 154.600 MHz instead, and the handheld picks one of them from the collar ID. `--band` retunes the receiver, and `bands` prints the tunings each plan needs:
+
+```sh
+python3 -m atemos bands --band us-murs --collar-id 23
+rtl_sdr -f 151867500 -s 250000 - | python -m atemos listen - --band us-murs-low --stats
+```
+
+Retuning is the easy half. The preamble, sync byte, nine-byte body and checksum are still the Atemos 7.10 ones, no US collar firmware was analyzed, and no US capture has been decoded here—so silence is the expected first result, and `listen` warns about it. `--stats` separates "nothing transmitted" from "a burst I could not check", and `--phy` sweeps the other two firmware modem profiles. The MURS channels also span 2.78 MHz, wider than one RTL-SDR capture, which is why they split into `us-murs-low` and `us-murs-high`. [US MURS channels, capture planning, and what remains unverified](docs/us-murs.md)
 
 ## Inspect pairing and handheld requests offline
 
@@ -82,7 +93,7 @@ Further reading: [Pairing and control field layouts](docs/pairing.md#pairing-and
 
 **What was verified over the air?** The receiver has decoded collar-format position reports from a real off-air recording. Because the transmitting collars' exact models and firmware versions were unknown, per-model hardware verification for the K5 and KT15 remains open. [Capture evidence and firmware scope](docs/sources.md)
 
-**What about other Garmin devices?** The **K5 X** and **KT15X** use the same European frequency range, but their packet format and compatibility with this decoder are unverified. The **Alpha 100** appears in the research only for comparison with a legacy handheld code format. Other models, firmware versions, and regional radio profiles have no established compatibility. [Garmin X-series radio declaration](https://static.garmin.com/pumac/K5%20X-KT%2015X_DoC-EU.pdf) · [Research coverage](docs/research-coverage.md)
+**What about other Garmin devices?** The **K5 X** and **KT15X** use the same European frequency range, but their packet format and compatibility with this decoder are unverified. The **Alpha 100** appears in the research only for comparison with a legacy handheld code format. Other models, firmware versions, and regional radio profiles have no established compatibility. The US **Astro/Alpha** collars (**DC 40**, **T 5**, **TT 15**) are now tunable through `--band us-murs`, but only their channel plan is documented; their packet format is unverified. [Listening on the US MURS channels](docs/us-murs.md) [Garmin X-series radio declaration](https://static.garmin.com/pumac/K5%20X-KT%2015X_DoC-EU.pdf) · [Research coverage](docs/research-coverage.md)
 
 ## Firmware evidence and examples
 
