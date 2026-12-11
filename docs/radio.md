@@ -1,6 +1,6 @@
 # Radio and receive path
 
-The ordinary K5/KT15 profile uses binary Gaussian FSK at 2,500 symbols/s with nominal deviation about ±1,116 Hz. The five physical channels in this profile are 169.4125, 169.4250, 169.4375, 169.4500, and 169.4625 MHz. A 250 kS/s complex recording centered on 169.400 MHz covers all five while keeping their centers away from the receiver's DC spike. With a single known channel, add `--channel-hz` to limit the search. A different regional model can use different radio settings.
+The ordinary K5/KT15 profile uses binary Gaussian FSK at 2,500 symbols/s with nominal deviation about ±1,116 Hz. The five physical channels in this profile are 169.4125, 169.4250, 169.4375, 169.4500, and 169.4625 MHz. A 250 kS/s complex recording centered on 169.400 MHz covers all five while keeping their centers away from the receiver's DC spike. With a single known channel, add `--channel-hz` to limit the search. A different regional model can use different radio settings, so the channel list, modem profile and filter cutoffs are table-driven: `--band` and `--phy` select them, and `python3 -m atemos bands` prints each plan with the captures it needs. [Channel plans and PHY profiles](../atemos/bands.py)
 
 | On-air section | Ordinary position burst |
 |---|---|
@@ -26,10 +26,21 @@ Neither expected positions nor a list of known transmissions enters detection. A
 
 ## Other profiles in the image
 
-| Firmware profile | Rate | Preamble | Chronological sync | Nominal deviation |
-|---|---:|---:|---|---:|
-| Ordinary, supported by listener | 2,500 symbols/s | 24 bits | A5 | ±1,116 Hz |
-| Alternate, static evidence | 4,000 symbols/s | 40 bits | 5A | ±1,116 Hz |
-| Diagnostic, static evidence | 1,500 symbols/s | 24 bits | B4 | ±3,000 Hz |
+| Firmware profile | `--phy` | Rate | Preamble | Chronological sync | Nominal deviation |
+|---|---|---:|---:|---|---:|
+| Ordinary, decoded off air | `ordinary` | 2,500 symbols/s | 24 bits | A5 | ±1,116 Hz |
+| Alternate, static evidence | `alternate` | 4,000 symbols/s | 40 bits | 5A | ±1,116 Hz |
+| Diagnostic, static evidence | `diagnostic` | 1,500 symbols/s | 24 bits | B4 | ±3,000 Hz |
 
-The diagnostic sync property stores 2D with the opposite bit orientation. The large-message window setting selects a body family independently of modem profile. Additional 153 MHz entries exist in the firmware channel table. Device availability and over-the-air behavior for those entries remain unverified.
+The listener can be pointed at any of the three; the frame geometry, filter cutoffs and accepted tone separation follow the selected profile. Only the ordinary profile has an off-air decode behind it. The diagnostic sync property stores 2D with the opposite bit orientation. The large-message window setting selects a body family independently of modem profile.
+
+## Regional channel plans
+
+| Band | Channels | Status |
+|---|---|---|
+| `eu-169` | 169.4125–169.4625 MHz, five 12.5 kHz channels | Position reports decoded from an off-air recording |
+| `us-murs` | 151.820/151.880/151.940/154.570/154.600 MHz | Channel plan documented by Garmin for Astro/Alpha collars; packet format unverified |
+| `us-murs-low`, `us-murs-high` | The MURS plan split into one-capture groups | As above |
+| `fw-153` | 153.000 MHz | Firmware channel-table entry for requested channels 5, 6 and 14; no device or emission observed |
+
+The US entries exist because the frame layer never depended on a frequency, not because a US collar has been decoded. The five MURS channels span 2.78 MHz, which no single RTL-SDR capture covers at the guard this receiver keeps, so they are also exposed as two groups that each fit 250 kS/s. [How to use the US plan, and what it does not give you](us-murs.md)
