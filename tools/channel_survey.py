@@ -8,6 +8,11 @@ frames stood above the floor — so "we heard nothing" can be stated as numbers
 rather than as an absence of output.
 
     python3 tools/channel_survey.py capture.cu8 --band us-murs-low --center-hz 151867500
+
+One caveat on reading the output: `peak_over_floor_db` finds bursts, because a
+burst is loud against the channel's own median. A continuous emitter *is* the
+channel's median, so it shows up as a raised `floor_dbfs` with almost no peak.
+Compare a channel's floor against neighbouring channels to see those.
 """
 import argparse
 import json
