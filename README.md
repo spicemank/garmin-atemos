@@ -44,7 +44,7 @@ Start by piping a synthetic burst through the full radio receiver. The generator
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-rx.txt
-python examples/make_iq.py | python -m atemos listen -
+python -m examples.make_iq | python -m atemos listen -
 ```
 
 This should print one JSON line containing `"channel_hz": 169437500` and `"payload_hex": "4291a2c5678da001ef"`. To listen to your own collar on the five-channel 169 MHz K profile, connect a VHF antenna and an RTL-SDR, install the `rtl_sdr` utility, and pipe `rtl_sdr` directly into the listener:
